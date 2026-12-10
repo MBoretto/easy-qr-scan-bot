@@ -51,7 +51,7 @@
                       {{ limitLength(cloud_storage_values[akey], 35) }}
                     </div>
                     <div
-                      class="text-subtitle-2 text-grey"
+                      class="text-title-small text-grey"
                     >
                       {{ formattedDate(akey) }}
                     </div>

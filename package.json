@@ -7,20 +7,23 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint --ext .js,.vue src",
+    "lint": "eslint src",
     "test": "vitest --run"
   },
   "dependencies": {
-    "@mdi/font": "^7.2.96",
-    "validator": "^13.7.0",
-    "vue": "^3.2.45",
-    "vuetify": "^3.0.6"
+    "@mdi/font": "^7.4.47",
+    "validator": "^13.15.35",
+    "vue": "^3.5.47",
+    "vuetify": "^4.4.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-vue": "^4.0.0",
-    "eslint": "^8.31.0",
-    "eslint-plugin-vue": "^9.8.0",
-    "vite": "^4.0.0",
-    "vitest": "^0.26.2"
+    "@eslint/js": "^10.0.1",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.5.1"
   }
 }
