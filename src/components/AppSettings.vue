@@ -32,6 +32,18 @@
           </v-btn>
         </template>
       </v-list-item>
+      <v-list-item
+        class="build-info"
+        title="Build info"
+        @click="showFullCommit = !showFullCommit"
+      >
+        <template #subtitle>
+          <span
+            class="build-commit"
+            :title="fullCommit"
+          >{{ commitLabel }}</span>
+        </template>
+      </v-list-item>
       <v-list-subheader inset>
         Debug
       </v-list-subheader>
@@ -86,6 +98,7 @@
 
 <script>
 import { defineComponent } from 'vue';
+import { resolveBuildCommit, shortCommitHash } from '../buildInfo';
 export default defineComponent({
   name: "AppSettings",
   props: {
@@ -114,6 +127,7 @@ export default defineComponent({
   data() {
     return {
       show_debug: false,
+      showFullCommit: false,
       local_is_continuous_scan: this.isContinuousScan,
     }
   },
@@ -126,7 +140,20 @@ export default defineComponent({
     },
     enrichAsJSON() {
       return JSON.stringify(this.enrichedValues, null, 2);
-    }
+    },
+    fullCommit() {
+      return resolveBuildCommit(
+        import.meta.env.VITE_GIT_COMMIT,
+        undefined,
+        import.meta.env.DEV,
+      );
+    },
+    shortCommit() {
+      return shortCommitHash(this.fullCommit);
+    },
+    commitLabel() {
+      return this.showFullCommit ? this.fullCommit : this.shortCommit;
+    },
   },
   methods: {
     openLink(url) {
@@ -135,3 +162,20 @@ export default defineComponent({
   }
 });
 </script>
+
+<style scoped>
+.build-info {
+  cursor: pointer;
+}
+.build-commit {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.build-info :deep(.v-list-item-subtitle) {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  display: block;
+  overflow: visible;
+  white-space: normal;
+}
+</style>
