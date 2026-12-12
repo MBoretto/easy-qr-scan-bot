@@ -1,0 +1,5 @@
+/* Vuetify 4 removed part of its CSS reset; restore the Vuetify 3 behaviour. */
+@layer vuetify-core.reset {
+  ul, ol, figure, details, summary { padding: 0; margin: 0; }
+  h1, h2, h3, h4, h5, h6, p { margin: 0; }
+}
